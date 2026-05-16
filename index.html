@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<!--
+  USCIS Benefit Document Status Codes — NIEM Screening 6.0
+  Single-file static page. GitHub Pages deployment:
+    1. Create a new repo (e.g. "uscis-status-codes")
+    2. Add this file as index.html at the repo root
+    3. Settings > Pages > Deploy from branch > main / (root) > Save
+    4. Live at https://<your-username>.github.io/uscis-status-codes/
+
+  Source: NIEM Model v6.0 ps02 (2025-01-01)
+  Schema: https://docs.oasis-open.org/niemopen/niem-model/v6.0/ps02/xsd/domains/screening.xsd
+  Type: scr:BenefitDocumentStatusCategoryCodeSimpleType
+  License: CC BY 4.0
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USCIS Benefit Document Status Codes — NIEM Screening 6.0 Reference</title>
+<meta name="description" content="Interactive reference for USCIS internal benefit document status codes (FTA0, IAA, FNH, etc.) sourced from the NIEM Screening 6.0 XSD schema. Search and browse 316 codes with plain-English descriptions.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg:          #0d0f12;
+    --surface:     #141720;
+    --border:      #232840;
+    --muted:       #3a4060;
+    --text:        #c8cfe0;
+    --text-dim:    #5a6080;
+    --text-bright: #e8edf8;
+    --intake:    #e8b44a;
+    --reloc:     #5a8ff5;
+    --card-stat: #3ecfcf;
+    --approval:  #4ecb82;
+    --denial:    #e05b5b;
+    --adjud:     #e07d3c;
+    --evidence:  #a57ff5;
+    --notices:   #5bc4e0;
+    --holds:     #c8a83e;
+    --card-prod: #6bcf5a;
+    --doc-prod:  #3ec99e;
+    --osc:       #8f7ff5;
+    --appeals:   #e05b9e;
+    --premium:   #5ab8f5;
+    --fbi:       #7f9ff5;
+    --misc:      #808898;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  header {
+    padding: 28px 32px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .header-top { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
+  .site-title { font-family:'IBM Plex Mono',monospace; font-size:17px; font-weight:600; color:var(--text-bright); letter-spacing:-0.3px; }
+  .badge { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:500; padding:2px 7px; border-radius:3px; letter-spacing:.5px; text-transform:uppercase; }
+  .badge-simple { background:#1a2040; color:#7090d0; border:1px solid #2a3860; }
+  .badge-token  { background:#1a2828; color:#40a090; border:1px solid #2a4040; }
+  .type-doc { color:var(--text-dim); font-size:13px; margin-bottom:14px; }
+  .type-doc code { font-family:monospace; font-size:12px; color:#7090d0; }
+  .meta-row { display:flex; gap:20px; flex-wrap:wrap; }
+  .meta-item { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-dim); }
+  .meta-item span { color:var(--text); }
+  .meta-item a { color:#5a8ff5; text-decoration:none; }
+  .meta-item a:hover { text-decoration:underline; }
+
+  .controls {
+    padding:11px 32px; display:flex; gap:10px; align-items:center;
+    border-bottom:1px solid var(--border); background:var(--bg);
+    position:sticky; top:0; z-index:20;
+  }
+  .search-wrap { position:relative; flex:1; max-width:380px; }
+  .search-icon { position:absolute; left:10px; top:50%; transform:translateY(-50%); color:var(--text-dim); font-size:13px; pointer-events:none; }
+  input[type="search"] {
+    width:100%; background:var(--surface); border:1px solid var(--border); border-radius:5px;
+    color:var(--text-bright); font-family:'IBM Plex Mono',monospace; font-size:13px;
+    padding:7px 10px 7px 30px; outline:none; transition:border-color .15s;
+  }
+  input[type="search"]:focus { border-color:var(--muted); }
+  input[type="search"]::placeholder { color:var(--text-dim); }
+  .ctrl-btn {
+    background:var(--surface); border:1px solid var(--border); border-radius:5px;
+    color:var(--text-dim); font-size:11px; font-family:'IBM Plex Mono',monospace;
+    padding:7px 12px; cursor:pointer; transition:color .15s,border-color .15s; white-space:nowrap;
+  }
+  .ctrl-btn:hover { color:var(--text-bright); border-color:var(--muted); }
+  .result-count { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-dim); margin-left:auto; white-space:nowrap; }
+  .result-count span { color:var(--text); }
+
+  main { padding:16px 32px 40px; }
+
+  .group { margin-bottom:10px; border:1px solid var(--border); border-radius:7px; overflow:hidden; }
+  .group-header { display:flex; align-items:center; gap:10px; padding:10px 14px; cursor:pointer; user-select:none; background:var(--surface); transition:background .1s; }
+  .group-header:hover { background:#1a1f2e; }
+  .group-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .group-label { font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; letter-spacing:.3px; flex:1; }
+  .group-count { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-dim); background:var(--bg); padding:2px 8px; border-radius:10px; border:1px solid var(--border); }
+  .chevron { color:var(--text-dim); font-size:11px; transition:transform .2s; }
+  .group.open .chevron { transform:rotate(90deg); }
+  .group-body { display:none; border-top:1px solid var(--border); }
+  .group.open .group-body { display:block; }
+
+  .enum-row {
+    display:grid; grid-template-columns:160px 1fr;
+    border-bottom:1px solid var(--border); min-height:36px;
+    cursor:default; transition:background .08s; position:relative;
+  }
+  .enum-row:last-child { border-bottom:none; }
+  .enum-row:hover { background:#111420; }
+  .enum-code {
+    font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600;
+    padding:9px 12px 9px 14px; display:flex; align-items:center;
+    border-right:1px solid var(--border); color:var(--text-bright);
+    word-break:break-all; gap:6px;
+  }
+  .enum-doc { padding:9px 14px; font-size:12px; color:var(--text); display:flex; align-items:center; line-height:1.4; }
+  .error-badge {
+    background:rgba(224,91,91,.15); color:var(--denial);
+    border:1px solid rgba(224,91,91,.3);
+    font-family:'IBM Plex Mono',monospace; font-size:9px;
+    padding:1px 5px; border-radius:3px; white-space:nowrap; flex-shrink:0;
+  }
+
+  /* ── Tooltip ── */
+  #tooltip {
+    position:fixed; z-index:1000; pointer-events:none;
+    opacity:0; transition:opacity .12s ease;
+    max-width:360px; min-width:220px;
+  }
+  #tooltip.visible { opacity:1; }
+  .tt-box {
+    background:#1c2135; border:1px solid var(--border); border-radius:7px;
+    box-shadow:0 8px 32px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.3); overflow:hidden;
+  }
+  .tt-header {
+    display:flex; align-items:center; gap:8px;
+    padding:9px 12px 7px; border-bottom:1px solid var(--border); background:#141928;
+  }
+  .tt-dot  { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+  .tt-code { font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600; color:var(--text-bright); flex:1; }
+  .tt-cat  { font-family:'IBM Plex Mono',monospace; font-size:9px; font-weight:500; letter-spacing:.5px; text-transform:uppercase; opacity:.8; }
+  .tt-body { padding:10px 12px 8px; }
+  .tt-label { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.8px; text-transform:uppercase; color:var(--text-dim); margin-bottom:4px; }
+  .tt-rawdoc { font-size:12px; color:var(--text); line-height:1.5; margin-bottom:2px; }
+  .tt-warn {
+    background:rgba(224,91,91,.1); border:1px solid rgba(224,91,91,.25);
+    border-radius:4px; padding:5px 8px; font-size:11px; color:var(--denial);
+    margin-bottom:8px; line-height:1.4;
+  }
+  .tt-footer { border-top:1px solid var(--border); padding:6px 12px; display:flex; align-items:center; gap:6px; }
+  .tt-ns   { font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--text-dim); flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tt-niem { font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--text-dim); background:var(--bg); padding:1px 6px; border-radius:3px; border:1px solid var(--border); white-space:nowrap; }
+
+  footer {
+    border-top:1px solid var(--border); padding:16px 32px;
+    display:flex; gap:20px; flex-wrap:wrap; align-items:center;
+    background:var(--surface);
+  }
+  .footer-text { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-dim); }
+  .footer-text a { color:#5a8ff5; text-decoration:none; }
+  .footer-text a:hover { text-decoration:underline; }
+
+  .no-results { text-align:center; padding:48px; color:var(--text-dim); font-family:'IBM Plex Mono',monospace; font-size:13px; }
+  mark { background:rgba(232,180,74,.25); color:var(--text-bright); border-radius:2px; padding:0 1px; }
+</style>
+</head>
+<body>
+
+<div id="tooltip" role="tooltip">
+  <div class="tt-box">
+    <div class="tt-header">
+      <div class="tt-dot" id="tt-dot"></div>
+      <span class="tt-code" id="tt-code"></span>
+      <span class="tt-cat"  id="tt-cat"></span>
+    </div>
+    <div class="tt-body">
+      <div id="tt-warn" class="tt-warn" style="display:none"></div>
+      <div class="tt-label">XSD documentation (verbatim)</div>
+      <div class="tt-rawdoc" id="tt-rawdoc"></div>
+    </div>
+    <div class="tt-footer">
+      <span class="tt-ns">scr:BenefitDocumentStatusCategoryCodeSimpleType</span>
+      <span class="tt-niem">NIEM 6.0 ps02</span>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="header-top">
+    <span class="site-title">USCIS Benefit Document Status Codes</span>
+    <span class="badge badge-simple">simpleType</span>
+    <span class="badge badge-token">xs:token</span>
+  </div>
+  <p class="type-doc">
+    Interactive reference for <code>scr:BenefitDocumentStatusCategoryCodeSimpleType</code> —
+    the NIEM Screening 6.0 enumeration of USCIS internal case status codes.
+    Hover any row for the verbatim XSD annotation.
+  </p>
+  <div class="meta-row">
+    <span class="meta-item">source: <span><a href="https://docs.oasis-open.org/niemopen/niem-model/v6.0/ps02/xsd/">NIEM 6.0 ps02</a> · 2025-01-01</span></span>
+    <span class="meta-item">namespace: <span>screening/6.0/</span></span>
+    <span class="meta-item">restriction base: <span>xs:token</span></span>
+    <span class="meta-item">element: <span>scr:BenefitDocumentStatusCode</span></span>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="search-wrap">
+    <span class="search-icon">&#8981;</span>
+    <input type="search" id="q" placeholder="Search codes or descriptions&#x2026;" autocomplete="off" aria-label="Search status codes">
+  </div>
+  <button class="ctrl-btn" id="expandAll">Expand all</button>
+  <button class="ctrl-btn" id="collapseAll">Collapse all</button>
+  <div class="result-count" id="countDisplay"></div>
+</div>
+
+<main id="main"></main>
+
+<footer>
+  <span class="footer-text">
+    Source: <a href="https://docs.oasis-open.org/niemopen/niem-model/v6.0/ps02/xsd/domains/screening.xsd">NIEM Model v6.0 ps02 — screening.xsd</a>
+    &nbsp;&middot;&nbsp; License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+    &nbsp;&middot;&nbsp; &copy; OASIS Open 2025
+  </span>
+  <span class="footer-text" style="margin-left:auto">316 enumeration values</span>
+</footer>
+
+<script>
+const GROUPS=[
+  {key:'intake',    label:'Intake, Fees & Payment Processing',    color:'#e8b44a', codes:[',A96','AA','AA0','AAB','AAC','AALB','ABA','ABB','ACA','ACB','ACC','ADA','ADB','ADC','AE','AF','AFAA','AFAB','AFAC','AFAD','AFAE','AFAI','AFBA','AFBB','AFBC','AFBD','AFBE','AFBF','AFBG','AFBH','AFBI','AFBJ','AFCA','AFCB','AFCC','AFCD','AFCE','AFCF','AFCG','AFCH','AFCI','AFCJ','AFDA','AFDB','AFDC','AFDD','AFDE','AFEA','AFFA','AFZZ','AGA','AGB','AH','AI','AJA','AJB','AJC','AKA','AKB','AKC','ALA','ALB','ALC','ALD','AMA','AMB','AMC','AMD','ANA','ANB','ANC','AOA','AOB','AOC']},
+  {key:'reloc',     label:'Relocation & Transfer',                color:'#5a8ff5', codes:['BA','BAA','BB','BC','BD','BE','BF','BG','BH','BI','BJ','BK','BK0','BK1','BL2','BL3','CA','CB','CC','CD']},
+  {key:'card-stat', label:'Card Status (Physical Card Tracking)', color:'#3ecfcf', codes:['Card Destroyed','Card in Production','Card Resent','Card Undeliverable']},
+  {key:'approval',  label:'Approvals & Certifications',           color:'#4ecb82', codes:['DA','DAEA','DB','DC','DD','DE','DF','DG','DH','DI','DJ']},
+  {key:'denial',    label:'Denials, Revocations & Rescissions',   color:'#e05b5b', codes:['EA','EA0','EAA','EB','EBA','EC','ED','EE','EF','EGA','EGB','EGC','EGD','EH0','EHA','EHA0','EHB','EHC','EHD','EI','EJ','EK','EL','EM','EN','EO','EP','EQ','ER','ERA0','ERB0','ES0','EW0','EX','EX0','EY2','EZ']},
+  {key:'adjud',     label:'Adjudication Actions & Processing',    color:'#e07d3c', codes:['FA','FAA','FAB','FB0','FBA','FBB','FBC','FC','FCA0','FCB0','FD','FE','FF0','FF1','FF2','FFA','FFB','FG','FG0','FH','FHA','FHB','FI','FJ','FKA','FKB','FL','FLR','FLS','FM','FN','FNA','FNB','FNC','FND','FNE','FNF','FNG','FNH','FNI','FO0','FOA','FOB','FP','FQ','FQA','FQB','FR','FS','FSA0','FT','FT0','FTA0','FU','FV','FWA','FWB','FX0','FXA','FXX0','FY0','FYD','FYG','FZA','FZB','FZC']},
+  {key:'evidence',  label:'Evidence & Responses Received',        color:'#a57ff5', codes:['HA','HA0','HA1','HA2','HAP','HB','HC','HCB0','HCC0','HCC1','HD','HE','HF','HG','HH','HI','HJ0','HK0']},
+  {key:'notices',   label:'Notices Sent',                         color:'#5bc4e0', codes:['IA0','IAA','IAAA','IAB','IAC','IAD','IAE','IAF','IBA','IBB','IBC','IBD','IBE','IBS1','IBS2','IBS3','IBS4','IC','ICA','ID','IEA','IEB','IEC','IEE','IFA','IFAA','IFAB','IFAC','IFAD','IFAE','IFAF','IFB','IG','IH','II','IJ','IK','IKE','IKF','IKP','IL','IM','IMAF','IN','IO','IP','IQ','IQB','IQC','IR','IS','IT','IU','IV','IWA','IWB','IWC','IWD','IWE','IWF','IWG','IXAA','IXAB','IXB','IXC','IYA','IYB','IYC','IZ','IZB','IZZ','JA','JB','JC','JCA','JZ','JZA']},
+  {key:'holds',     label:'Holds, Admin Actions & Data Changes',  color:'#c8a83e', codes:['KA','KAA','KAB','KAC','KAD','KAE','KAF','KAG','KB0','KBA','KBB','KBC','KBD','KBE','KBF','KC','KDA','KDB','KE','KEA','KEAN','KEB','KEN','KF','KF0','KG','KH','KI','KJ','KK','KL','KM','KN','KO','KP','KQ','KR0','KSB']},
+  {key:'card-prod', label:'Card Production (LPR / EAD)',          color:'#6bcf5a', codes:['LAA','LAB','LBA','LC','LDA','LDB','LEA','LEB','LEC','LFA','LFB','LFC','LGA','LGB','LIC','LLBB','LLBC','LLBD','LLBE','LLGA','LLGB','LLH','LLIA','LLIB','LLJA','LLJB','LLKA','LLKB','LLKC','LLKD','LLKE','LLKF','LLKG','LLKH','LLKI','LLKJ','LLKK','LLLA','LLLB','LLLC','LLM','LM','LN','LO','LPA','LSP']},
+  {key:'doc-prod',  label:'Document Production (ADIT / Travel)',  color:'#3ec99e', codes:['M01','M01F','M01S','M02','M02S','M03','M03S','M04','M05','M06','M07','M08','M09','M10','M11','M201','M202','M203','M207','MA','MA0','MA70','MA80','MA90','MA91','MA92','MA93','MA94','MA95','MA97','MA98','MA99','MBA','MBB','MBC','MCA','MCB','MCC','MCD','MCE','MDA','MDB','MEA','MEBA','MEBB','MEC','MFA','MFB','MFC','MGA','MGB','MI','MO']},
+  {key:'osc',       label:'OSC, Bonds & Status Termination',      color:'#8f7ff5', codes:['NA','NB','NC','ND','NE','NF','NG','NHA','NHB','NHC','NI','NJA','NJB','NK']},
+  {key:'appeals',   label:'Appeals (AAO / EOIR)',                 color:'#e05b9e', codes:['OA','OB','OC','OD','OD0','ODD0','OE','OF','OG','OH','OHA','OHB','OI','OIA','OIB']},
+  {key:'premium',   label:'Premium Processing',                   color:'#5ab8f5', codes:['PA','PAA','PAAM','PAB','PABM','PAC','PB','PC']},
+  {key:'fbi',       label:'FBI Name Checks',                      color:'#7f9ff5', codes:['QAA','QAB','QAC','QAD','QAE','QAF']},
+  {key:'misc',      label:'Applicant Codes / Other',              color:'#808898', codes:['RH','RO','TA','WK','WL']},
+];
+
+const RAW={',A96':'MA96 OCR-B FIELD MISSING(BLANK)','AA':'AA BASE FEE ADJUSTMENT MADE','AA0':'AAO ATTORNEY ATTACHED','AAB':'AAB RECEIVED - FINGERPRINT FEE','AAC':'AAC BASE FEE ADJUSTMENT MADE','AALB':'AALB RECEIVED AT THE LOCKBOX','ABA':'ABA RECEIVED, FEE WAIVED','ABB':'ABB RECEIVED - FEE COLLECTED ELSEWHERE','ACA':'ACA RECEIVED, FEE IN SUSPENSE','ACB':'ACB FEE SUSPENSE ACTION - DETERMINED THAT FEE REQUIRED','ACC':'ACC FEE SUSPENSE REMOVED - REJECTED SINCE FEE NOT PAID','ADA':'ADA FEE SUSPENSE REMOVED - FEE ACCEPTED','ADB':'ADB FEE SUSPENSE REMOVED - FEE WAIVED','ADC':'ADC FEE SUSPENSE REMOVED - NO FEE REQUIRED','AE':'AE CASE RESUBMITTED','AF':'AF REJECTED','AFAA':'AFAA REJECTED/CHECK/MO NOT SIGNED','AFAB':'AFAB REJECTED/APPLICATION/PETITION NOT SIGNED','AFAC':'AFAC REJECTED/INCORRECT OR NO FEE','AFAD':'AFAD REJECTED/NOT CURRENT VERSION OF FORM','AFAE':'AFAE REJECTED/CASE IMPROPERLY APPEALED','AFAI':'AFAI REJECT/FORM NOT SIGNED/INCORRECT FEE','AFBA':'AFBA REJECTED/CHECK/MO & APPLICATION/PETITION NOT SIGNED','AFBB':'AFBB REJECTED/CHECK/MO NOT SIGNED AND INCORRECT OR NO FEE','AFBC':'AFBC REJECTED/CHECK/MO NOT SIGNED & NOT CURRENT VERSION OF FORM','AFBD':'AFBD REJECTED/CHECK/MO NOT SIGNED & CASE IMPROPERLY APPEALED','AFBE':'AFBE REJECTED/APPLICATION/PETITION NOT SIGNED AND INCORRECT OR NO FEE','AFBF':'AFBF REJECTED/APP/PET NOT SIGNED & NOT CURRENT VERSION OF FORM','AFBG':'AFBG REJECTED/APPLICATION/PETITION NOT SIGNED & CASE IMPROPERLY APPEAL','AFBH':'AFBH REJECTED/INCORRECT OR NO FEE & NOT CURRENT VERSION OF FORM','AFBI':'AFBI REJECTED/INCORRECT OR NO FEE & CASE IMPROPERLY APPEALED','AFBJ':'AFBJ REJECTED/NOT CURRENT VERSION OF FORM & CASE IMPROPERLY APPEALED','AFCA':'AFCA REJECTED/CHECK/MO & APP/PET NOT SIGNED AND INCORRECT OR NO FEE','AFCB':'AFCB REJECTED/CHECK/MO & APP/PET NOT SIGNED & NOT CURRENT FORM','AFCC':'AFCC REJECTED/CHECK/MO & APP/PET NOT SIGNED & CASE IMPROPERLY APPEALED','AFCD':'AFCD REJECTED/CHECK/MO NOT SIGNED, INCORRECT FEE, NOT CURRENT FORM','AFCE':'AFCE REJECTED/CHECK/MO NOT SIGNED, INCORRECT FEE, IMPROPER APPEAL','AFCF':'AFCF REJECTED/CHECK/MO NOT SIGNED, NOT CURRENT FORM, IMPROPER APPEAL','AFCG':'AFCG REJECTED/APP/PET NOT SIGNED, INCORRECT FEE, NOT CURRENT FORM','AFCH':'AFCH REJECTED/APP/PET NOT SIGNED, INCORRECT FEE, IMPROPER APPEAL','AFCI':'AFCI REJECTED/APP/PET NOT SIGNED, NOT CURRENT FORM, IMPROPER APPEAL','AFCJ':'AFCJ REJECTED/INCORRECT FEE, NOT CURRENT FORM, IMPROPER APPEAL','AFDA':'AFDA REJECTED/CHECK/MO & APP/PET NOT SIGNED, INCORR FEE, NOT CURR FORM','AFDB':'AFDB REJECTED/CHECK/MO & APP/PET NOT SIGNED, INCORR FEE, IMPROP APPEAL','AFDC':'AFDC REJECTED/CHECK/MO & APP/PET NOT SIGNED, NOT CURR FORM, IMPROP APP','AFDD':'AFDD REJECTED/CHECK/MO NOT SIGNED, NO FEE, NOT CURR FORM, IMPROP APP','AFDE':'AFDE REJECTED/APP/PET NOT SIGNED, NO FEE, NOT CURR FORM, IMPROP APPEAL','AFEA':'AFEA REJECTED/NOTHING SIGNED, INCORRECT FEE, NOT CURR FORM, IMPROP APP','AFFA':'AFFA REJECTED/FILED TOO EARLY','AFZZ':'AFZZ REJECTED/OTHER','AGA':'AGA REOPENED OR RECONSIDERED ON SERVICE MOTION WITHOUT APPEAL','AGB':'AGB REOPENED/RECONSIDERED ON USCIS MOTION BASED ON APPEAL','AH':'AH REOPENED BY COURT REMAND','AI':'AI TERMINATED CASE REOPENED','AJA':'AJA CHECK BOUNCED, CASE NOT YET COMPLETED','AJB':'AJB CHECK BOUNCED, CASE ALREADY APPROVED','AJC':'AJC CHECK BOUNCED, CASE ALREADY DENIED, REVOKED, OR ABANDONED','AKA':'AKA BOUNCED CHECK CORRECTED ON CASE NOT YET COMPLETED','AKB':'AKB BOUNCED CHECK CORRECTED ON CASE ALREADY APPROVED','AKC':'AKC BOUNCED CHECK CORRECTED ON CASE ALREADY DENIED','ALA':'ALA BOUNCED CHECK NOT CORRECTED, REJECTED','ALB':'ALB BOUNCED CHECK NOT CORRECTED, REVOKED','ALC':'ALC BOUNCED CHECK NOT CORRECTED ON PREVIOUS DENIAL','ALD':'ALD BOUNCED CHECK CORRECTION DEFICIENT','AMA':'AMA CREDIT CARD VERIFICATION SUSPENSE','AMB':'AMB CREDIT CARD PAYMENT APPROVED','AMC':'AMC CREDIT CARD PAYMENT REJECTED','AMD':'AMD CREDIT CARD VERIFICATION UNSUCCESSFUL','ANA':'ANA FEE REFUNDED','ANB':'ANB FEE REFUND SENT','ANC':'ANC FEE SURCHARGE REFUNDED','AOA':'AOA FPF DEFICIENCY - INCORRECT AMOUNT','AOB':'AOB FPF DEFICIENCY - REMITTANCE NOT SIGNED','AOC':'AOC FPF DEFICIENCY - REMITTANCE NOT SIGNED AND INCORRECT AMOUNT','BA':'BA RELOCATED FOR PROCESSING','BAA':'BAA REMOTED FOR PROCESSING','BB':'BB RELOCATED TO NEW JURISDICTION','BC':'BC RELOCATED FROM SC TO LOCAL OFFICE FOR STANDARD INTERVIEW','BD':'BD RELOCATED FROM SC FOR FIELD REVIEW OR INVESTIGATION','BE':'BE APPEAL/MOTION/CERTIFICATION SENT TO AAO','BF':'BF APPEAL/MOTION/CERTIFICATION SENT TO EOIR','BG':'BG RELOCATED TO ORIGINATING OFFICE BY AAO','BH':'BH RELOCATED TO ORIGINATING OFFICE BY EOIR','BI':'BI RELOCATED TO ORIGINATION OFFICE BY DOS FOR REVIEW','BJ':'BJ RELOCATE TO ASYLUM OFFICE','BK':'BK RELOCATED TO MFAS','BK0':'BK0 MOTION TO APPELLATE BODY','BK1':'BL1 PHYSICAL CASE FILE RELOCATED FROM NBC TO FIELD OFFICE','BL2':'BL2 ELECTRONIC FILE RELOCATED FROM ASC TO NBC','BL3':'BL3 ELECTRONIC FILE RELOCATED FROM ASC TO FIELD OFFICE','CA':'CA RELOCATED RECEIVED FROM OTHER INS CENTER OR OFFICE','Card Destroyed':'Card Destroyed','Card in Production':'Card in Production','Card Resent':'Card Resent','Card Undeliverable':'Card Undeliverable','CB':'CB RELOCATED RECEIVED FROM AAO','CC':'CC RELOCATED RECEIVED FROM EOIR','CD':'CD CASE RELOCATED RECEIVED FROM STATE DEPARTMENT FOR REVIEW','DA':'DA APPROVED/NOTICE ORDERED','DAEA':'DAEA SPLIT DECISION/NOTICE ORDERED','DB':'DB APPROVED & CERTIFIED/NOTICE ORDERED','DC':'DC APPROVED IN PART/NOTICE ORDERED','DD':'DD APPROVED IN PART & CERTIFIED/NOTICE ORDERED','DE':'DE CASE ORDERED APPROVED BY AAO/NOTICE ORDERED','DF':'DF CASE ORDERED APPROVED BY EOIR/NOTICE ORDERED','DG':'DG CASE ORDERED APPROVED BY COURT/NOTICE ORDERED','DH':'DH APPROVED ON SERVICE MOTION/NOTICE ORDERED','DI':'DI APPROVAL REAFFIRMED AFTER DOS RETURN/NOTICE ORDERED','DJ':'DJ VISA ISSUED BY DOS','EA':'EA DENIAL NOTICE ORDERED','EA0':'EA0 LOCAL OFFICE FINAL DECISION','EAA':'EAA DENY FOR SOME - ORDER NOTICE','EB':'EB DENIAL & CERTIFICATION NOTICE ORDERED','EBA':'EBA DENY FOR SOME AND CERTIFY - ORDER NOTICE','EC':'EC DENIAL NOTICE WITH FINDING OF FRAUD ORDERED','ED':'ED DENIAL & CERTIFICATION NOTICE WITH FINDING OF FRAUD ORDERED','EE':'EE CASE ORDERED DENIED BY AAO','EF':'EF CASE ORDERED DENIED BY EOIR','EGA':'EGA REVOCATION NOTICE ORDERED','EGB':'EGB REVOCATION NOTICE WITH FINDING OF FRAUD ORDERED','EGC':'EGC REVOCATION & CERTIFICATION NOTICE ORDERED','EGD':'EGD REVOCATION & CERTIFICATION NOTICE W/FINDING OF FRAUD ORDERED','EH0':'EH0 RESCISSION','EHA':'EHA RESCISSION NOTICE ORDERED','EHA0':'EHA0 RESCISSION FILED','EHB':'EHB RESCISSION NOTICE WITH FINDING OF FRAUD ORDERED','EHC':'EHC RESCISSION & CERTIFICATION NOTICE ORDERED','EHD':'EHD RESCISSION & CERTIFICATION W/FINDING OF FRAUD ORDERED','EI':'EI DENIAL OF MOTION NOTICE ORDERED','EJ':'EJ MOTION GRANTED - DENIAL OF RENEWED CASE NOTICE ORDERED','EK':'EK WITHDRAWAL ACKNOWLEDGMENT NOTICE ORDERED','EL':'EL ABANDONMENT DENIAL NOTICE ORDERED','EM':'EM AUTOMATIC TERMINATION PER OI 103.2(o) NOTICE ORDERED','EN':'EN CASE TERMINATED; STATUS ACQUIRED THROUGH OTHER MEANS','EO':'EO VISA DENIED BY DOS','EP':'EP PETITION TERMINATED BY DOS','EQ':'EQ PETITION REVOKED BY DOS','ER':'ER SERVICE DENIAL UPHELD BY COURT','ERA0':'ERA0 COURT APPEAL FILED','ERB0':'ERB0 SVC DIRECTED LET PREVIOUS APPVL STAND','ES0':'ES0 DENY OTHER','EW0':'EW0 AUTOMATICALLY REVOKE','EX':'EX SYSTEM CLOSURE','EX0':'EX0 APPEAL WITHDRAWN - ADMINISTRATIVE','EY2':'EY2 PHASE I DECISION CHANGED TO T','EZ':'EZ ADMINISTRATIVE CLOSE','FA':'FA CASE RETURN FOR ADDITIONAL EVIDENCE NOTICE ORDERED','FAA':'FAA LITIGATION CASE LOADED','FAB':'FAB CIS ADD CONFIRMED','FB0':'FB0 REQUEST EVIDENCE','FBA':'FBA INITIAL EVIDENCE REQUEST NOTICE ORDERED','FBB':'FBB ADDITIONAL EVIDENCE REQUEST NOTICE ORDERED','FBC':'FBC INITIAL AND ADDITIONAL EVIDENCE REQUESTED NOTICE ORDERED','FC':'FC INTENT TO REVOKE NOTICE ORDERED','FCA0':'FCA0 INTENT TO REVOKE - FRAUD','FCB0':'FCB0 INTENT TO REVOKE - OTHER','FD':'FD INTENT TO RESCIND NOTICE ORDERED','FE':'FE INTENT TO DENY NOTICE ORDERED','FF0':'FF0 SENT TO BENEFIT FRAUD UNIT (BFU)','FF1':'FF1 SENT TO FRAUD DETECTION UNIT (FDU) FOR ANALYSIS','FF2':'FF2 SENT TO NATIONAL SECURITY ADJUDICATIONS UNIT FOR ANALYSIS','FFA':'FFA OVERSEAS INVESTIGATION REQUESTED','FFB':'FFB DOMESTIC INVESTIGATION REQUESTED','FG':'FG NON-USCIS ADVISORY OPINION REQUESTED','FG0':'FG0 FORWARDED FOR SERVICE BRIEF','FH':'FH PLACE IN INTERVIEW QUE','FHA':'FHA SCHEDULE CASE FOR ASYLUM INTERVIEW','FHB':'FHB READY FOR INTERVIEW SCHEDULING','FI':'FI FORCE SCHEDULE INTERVIEW','FJ':'FJ INTERVIEW SCHEDULED/NOTICE ORDERED','FKA':'FKA DESCHEDULE','FKB':'FKB CANCEL INTERVIEW BASED ON REQUEST','FL':'FL FAILED TO APPEAR FOR INTERVIEW OR ADIT PROCESSING','FLR':'FLR RETURN FROM LAW ENFORCEMENT SUPPORT CENTER','FLS':'FLS SENT TO LAW ENFORCEMENT SUPPORT CENTER','FM':'FM RESCHEDULE INTERVIEW','FN':'FN FINGERPRINT/AGENCY CHECKS ORDERED','FNA':'FNA FINGERPRINT APPOINTMENT NOTICE ORDERED','FNB':'FNB FINGERPRINTS TAKEN','FNC':'FNC FD-258 SENT TO FBI','FND':'FND FD-258 REJECTED BY FBI-IMMEDIATE REJECT','FNE':'FNE FD-258 REJECTED BY FBI-UNCLASSIFIABLE','FNF':'FNF FD-258 RESENT TO FBI','FNG':'FNG FINGERPRINT PROCESSING COMPLETE-IDENT','FNH':'FNH FINGERPRINT PROCESSING COMPLETE-NON-IDENT','FNI':'FNI FBISCHED FINGERPRINT STATUS ADJUSTED','FO0':'FO0 REQUEST FILE','FOA':'FOA FILE TRANSFER REQUEST ORDERED - PROCESSING NOT SUSPENDED','FOB':'FOB FILE TRANSFER REQUEST ORDERED - PROCESSING SUSPENDED','FP':'FP ADIT PROCESSING REQUESTED AFTER APPROVAL','FQ':'FQ REQUEST ADIT RE-PROCESSING/NOTICE ORDERED','FQA':'FQA REQUEST FOR NOTICE ORDERED','FQB':'FQB NOTICE TO APPEAR ORDERED','FR':'FR ADJUDICATION HOLD LIFTED','FS':'FS ADJUDICATION HOLD PLACED','FSA0':'FSA0 REQUEST DATABASE CHECKS','FT':'FT PROCESSING HOLD LIFTED','FT0':'FT0 OFFICER PROCESSING BEGUN','FTA0':'FTA0 DATABASE CHECKS RECEIVED','FU':'FU ELIGIBLE TO FILE SUPPLEMENTAL WAIVER OR APP.; NOTICE ORDERED','FV':'FV CONTINUED FOR CIVICS AND/OR ENGLISH RETEST; CASE ON HOLD','FWA':'FWA TERMINATE ACTION TO REVOKE','FWB':'FWB TERMINATE ACTION TO RESCIND','FX0':'FX0 EXTENSION FOR BRIEF GRANTED','FXA':'FXA TERMINATE PLACEMENT IN INTERVIEW QUE','FXX0':'FXX0 EXTENSION FOR BRIEF DENIED','FY0':'FY0 TREAT AS MOTION','FYD':'FYD LEGALIZATION PHASE 1 L.O. RECOMMENDATION OF DENIAL','FYG':'FYG LEGALIZATION PHASE 1 L.O. RECOMMENDATION OF GRANT','FZA':'FZA T-1 WAITING LIST','FZB':'FZB BONA FIDE DEFERRED ACTION','FZC':'FZC BONA FIDE IN REMOVAL','HA':'HA RESPONSE TO REQUEST NOTICE TO APPLICATION/PETITION RECEIVED','HA0':'HA0 WAIVER REQUEST','HA1':'HA1 IMBRA WAIVER APPROVAL','HA2':'HA2 IMBRA WAIVER DENIAL','HAP':'HAP RESET PREMIUM PROC. CLOCK - EVIDENCE RECEIVED','HB':'HB NOTICE RETURNED AS UNDELIVERABLE','HC':'HC INVESTIGATIVE REPORT/AGENCY CHECKS RECEIVED','HCB0':'HCB0 RET FROM FRAUD UNIT NORMAL PROCESS','HCC0':'HCC0 RETURN FROM BENEFIT FRAUD UNIT (BFU) WITH RESULTS','HCC1':'HCC1 RETURN FROM FRAUD DETECTION UNIT (FDU) WITH RESULTS','HD':'HD CORRESPONDENCE RECEIVED','HE':'HE REQUEST TO RE-SCHEDULE INTERVIEW RECEIVED','HF':'HF ADIT PROCESSING COMPLETED','HG':'HG INTERVIEW CONDUCTED','HH':'HH INVESTIGATION OR FIELD REVIEW NOT ACCEPTED','HI':'HI I-89 RECEIVED','HJ0':'HJ0 FILE RECEIVED','HK0':'HK0 CONFIRMED DAU RESULTS RECEIVED','IA0':'IA0 PROYESTO SAN PABLO/ INS NOTE SENT','IAA':'IAA RECEIPT NOTICE SENT','IAAA':'IAAA RECEIPT NOTICE W/REQUEST FOR I-89 PROCESSING SENT','IAB':'IAB MODIFIED RECEIPT NOTICE 1 SENT','IAC':'IAC MODIFIED RECEIPT NOTICE 2 SENT','IAD':'IAD FEE COLLECTED ELSEWHERE RECEIPT NOTICE SENT','IAE':'IAE FINGERPRINT FEE RECEIPT NOTICE SENT','IAF':'IAF RECEIPT LETTER EMAILED','IBA':'IBA FEE SUSPENSE RECEIPT NOTICE SENT','IBB':'IBB FEE SUSPENSE - FEE NOW REQUIRED NOTICE SENT','IBC':'IBC FEE SUSPENSE REJECTION NOTICE SENT','IBD':'IBD FEE SUSPENSE REMOVAL NOTICE SENT','IBE':'IBE FINGERPRINT BILLING NOTICE SENT','IBS1':'IBS1 NO SYSTEM IDENTIFIED DEROGATORY INFORMATION','IBS2':'IBS2: Pending','IBS3':'IBS3: DNR (Does Not Relate)','IBS4':'IBS4: Resolved','IC':'IC REJECTION NOTICE SENT','ICA':'ICA FINGERPRINT FEE DEFICIENCY NOTICE SENT','ID':'ID RESUBMISSION ACKNOWLEDGMENT NOTICE SENT','IEA':'IEA APPROVAL NOTICE SENT','IEB':'IEB CERTIFICATION APPROVAL NOTICE SENT','IEC':'IEC WELCOME NOTICE SENT','IEE':'IEE APPROVAL LETTER EMAILED','IFA':'IFA DENIAL NOTICE SENT','IFAA':'IFAA ABANDONMENT DENIAL NOTICE SENT, INCORRECT FP FEE','IFAB':'IFAB ABANDONMENT DENIAL NOTICE SENT, FAILURE TO APPEAR FOR FP','IFAC':'IFAC ABANDONMENT DENIAL NOTICE SENT, FP APPEAR. REQUESTS UNDELIVERABLE','IFAD':'IFAD ABANDONMENT DENIAL NOTICE SENT, FINGERPRINT FEE NOT RECEIVED','IFAE':'IFAE ABANDONMENT DENIAL NOTICE SENT, SUBJ. ABROAD NOT SUBMITTED FP','IFAF':'IFAF ABANDONMENT DENIAL NOTICE SENT, SUBJ. NOT SUPPL. DEFICIENCY DATA','IFB':'IFB CERTIFICATION DENIAL NOTICE SENT','IG':'IG DUPLICATE NOTICE SENT','IH':'IH AMENDED NOTICE SENT','II':'II NOTICE OF INTENT TO DENY SENT','IJ':'IJ INDEPENDENT CABLE SENT OR POE TELEPHONED','IK':'IK REQUEST FOR ADDITIONAL EVIDENCE SENT','IKE':'IKE INITIAL EVIDENCE REQUESTED VIA E-FILING SYSTEM','IKF':'IKF INITIAL EVIDENCE REMINDER EMAILED','IKP':'IKP STOP PREMIUM PROC. CLOCK - REQUEST FOR EVIDENCE SENT','IL':'IL RETURN NOTICE + CASE SENT','IM':'IM INTERVIEW NOTICE SENT','IMAF':'IMAF FINGERPRINT APPOINTMENT NOTICE SENT','IN':'IN ADIT NOTICE SENT','IO':'IO REOPENING NOTICE SENT','IP':'IP TRANSFER NOTICE SENT','IQ':'IQ AFFIRMATION NOTICE','IQB':'IQB BONA FIDE DEFERRED ACTION NOTICE SENT','IQC':'IQC BONA FIDE IN REMOVAL NOTICE SENT','IR':'IR REVOCATION NOTICE SENT','IS':'IS RESCISSION NOTICE SENT','IT':'IT WITHDRAWAL ACKNOWLEDGMENT NOTICE SENT','IU':'IU NOTICE OF INTENT TO RESCIND SENT','IV':'IV NOTICE OF INTENT TO REVOKE SENT','IWA':'IWA CHECK DEFICIENCY NOTICE 1 SENT','IWB':'IWB CHECK DEFICIENCY NOTICE 2 SENT','IWC':'IWC CHECK DEFICIENCY NOTICE 3 SENT','IWD':'IWD CHECK DEFICIENCY REJECTION NOTICE SENT','IWE':'IWE CHECK DEFICIENCY REVOCATION NOTICE SENT','IWF':'IWF CHECK DEFICIENCY ON DENIAL NOTICE SENT','IWG':'IWG BOUNCED CHECK CORRECTION NOT ACCEPTED NOTICE SENT','IXAA':'IXAA INTERVIEW CANCELLATION BY INS - NOTICE SENT','IXAB':'IXAB INTERVIEW CANCELLATION PER REQUEST - NOTICE SENT','IXB':'IXB CONTINUATION NOTICE SENT','IXC':'IXC NOTICE TO APPEAR SENT','IYA':'IYA INTENT TO TERMINATE STATUS NOTICE SENT','IYB':'IYB STATUS TERMINATION NOTICE SENT','IYC':'IYC STATUS TERMINATION CERTIFICATION NOTICE SENT','IZ':'IZ LITIGATION NOTICE SENT','IZB':'IZB LITIGATION TERMINATE MAILER SENT','IZZ':'IZZ FY05 OMNIBUS SPENDING BILL CAP EXEMPTION','JA':'JA ELIGIBILITY NOTICE SENT','JB':'JB FEE REFUND INVITATION SENT','JC':'JC FAX REPLY SENT','JCA':'JCA CUSTOMER INQUIRY RESPONSE SENT','JZ':'JZ NOTICE GENERATED','JZA':'JZA I-90 ATTORNEY NOTICE SENT','KA':'KA SUPERVISORY HOLD PLACED','KAA':'KAA SUPERVISORY HOLD/NO INSPECTOR STAMP','KAB':'KAB SUPERVISORY HOLD/NO INSPECTOR SIGNATURE','KAC':'KAC SUPERVISORY HOLD/NO APPLICANT SIGNATURE','KAD':'KAD SUPERVISORY HOLD/I89 NOT ATTACHED','KAE':'KAE SUPERVISORY HOLD/MISSING BIOMETRIC DATA','KAF':'KAF SUPERVISORY HOLD/MISSING BIOGRAPHIC DATA','KAG':'KAG SUPERVISORY HOLD/NO ADJUDICATOR STAMP','KB0':'KB0 HOLD OTHERWISE REMOVED','KBA':'KBA SUPERVISORY HOLD CLEARED - ACTION CONFIRMED','KBB':'KBB SUPERVISORY HOLD CLEARED - ACTION CANCELLED','KBC':'KBC ADD. REQ APPROVED BY LEVEL 1, CASE HOLD AWAITING LEVEL 2 APPROVAL','KBD':'KBD ADD. CARD REQUEST NOT APPROVED BY LEVEL 1 SUPV, ACTION CANCELLED','KBE':'KBE ADD. CARD REQUEST APPROVED BY LEVEL 2 SUPV, ACTION CONFIRMED','KBF':'KBF ADD. CARD REQUEST NOT APPROVED BY LEVEL 2 SUPV, ACTION CANCELLED','KC':'KC QUALITY REVIEW HOLD PLACED','KDA':'KDA QUALITY REVIEW HOLD CLEARED - ACTION CONFIRMED','KDB':'KDB QUALITY REVIEW HOLD CLEARED - ACTION CANCELLED','KE':'KE DATA CHANGED IN RECORD','KEA':'KEA ADDRESS CHANGE','KEAN':'KEAN A NUMBER CHANGE','KEB':'KEB DATE OF BIRTH CHANGE','KEN':'KEN NAME CHANGE','KF':'KF CASE PROFILE HOLD PLACED','KF0':'KF0 EXECUTE PROFILE','KG':'KG CASE PROFILE HOLD CLEARED','KH':'KH PENDING LITIGATION HOLD PLACED','KI':'KI LITIGATION HOLD CLEARED','KJ':'KJ OPTICAL RECORD CREATED','KK':'KK PREVIOUS ACTION CANCELLED','KL':'KL PREVIOUS ACTION CANCELLED - FEE TO BE RETURNED','KM':'KM PAPER RECORD DESTROYED','KN':'KN PAPER RECORD ARCHIVED','KO':'KO PETITION SHIPPED TO DOS AFTER APPROVAL OR REAFFIRMATION','KP':'KP PETITION SHIPPED BY DOS TO CONSULATE','KQ':'KQ PREVIOUS ACTION VOIDED','KR0':'KR0 AAO CONVERSION RECORD','KSB':'KSB CLASS SB1 - PROCESSING COMPLETE','LAA':'LAA CARD REQUEST SENT TO ICPS PRINT SERVER','LAB':'LAB CARD ORDER CORRECTED OR VERIFIED AND RESENT TO ICF','LBA':'LBA CARD ORDER RECEIVED AT ICF','LC':'LC CARD ORDER RETURNED TO ORDERING OFFICE FOR VERIFICATION/CORRECT.','LDA':'LDA CARD PRODUCED','LDB':'LDB CARD DESTROYED; DID NOT MEET SPECIFICATIONS','LEA':'LEA CARD MAILED TO APPLICANT','LEB':'LEB CARD MAILED TO AMC','LEC':'LEC CARD PERSONALLY GIVEN TO APPLICANT','LFA':'LFA CARD RETURNED AS UNDELIVERABLE','LFB':'LFB CARD DESTROYED SINCE UNDELIVERABLE','LFC':'LFC CARD NOT DELIVERED AND NOT RETURNED','LGA':'LGA CARD RETURNED WITH CORRESPONDENCE','LGB':'LGB CARD DESTROYED SINCE RETURNED WITH CORRESPONDENCE','LIC':'LIC FINGERPRINT NOT READABLE','LLBB':'LLBB I-89 RECEIVED NO COMPANION ELECTRONIC RECORD','LLBC':'LLBC ELECTRONIC RECORD RECEIVED, NO COMPANION I-89','LLBD':'LLBD VISA OR ADJ. RECORD RECEIVED, NO COMPANION I-89','LLBE':'LLBE ICF DOES NOT PROCESS SB1 VISAS','LLGA':'LLGA APPLICANT SIGNATURE DOES NOT MEET SPECIFICATIONS','LLGB':'LLGB NO APPLICANT SIGNATURE ON I-89 AND NOT SHOWN AS WAIVED','LLH':'LLH PHOTOGRAPHS DO NOT MEET SPECIFICATIONS','LLIA':'LLIA FINGERPRINT NOT READABLE','LLIB':'LLIB FINGERPRINT MISSING AND NOT UNDER AGE OR WAIVED','LLJA':'LLJA I-89 DAMAGED AND CANNOT BE USED','LLJB':'LLJB PHOTOGRAPHS DAMAGED AND CANNOT BE USED','LLKA':'LLKA CARD ORDER DATA INCONSISTENT WITH OTHER RECORDS','LLKB':'LLKB OTHER RECORDS INDICATE APPLICANT HAS NATURALIZED','LLKC':'LLKC A# PREVIOUSLY USED ON CARD ISSUED TO SOMEONE ELSE','LLKD':'LLKD DISCREPANCY IN A# ON MATERIAL SUBMITTED','LLKE':'LLKE DOB AND ADJ/ADMISSION DATE INCOMPATIBLE','LLKF':'LLKF WRONG SIDE OF I-89 COMPLETED FOR THIS TRANSACTION','LLKG':'LLKG NECESSARY DATA FOR THIS TYPE CARD ORDER MISSING OR ILLEGIBLE','LLKH':'LLKH SUBJECTS CONDITIONAL PERIOD HAS EXPIRED','LLKI':'LLKI REMOVAL OF CONDITIONAL STATUS APPEARS PREMATURE','LLKJ':'LLKJ ADMISSION CODE AND DATE OF ADMISSION INCOMPATIBLE','LLKK':'LLKK DATA AND PHOTO CLEARLY INCOMPATIBLE','LLLA':'LLLA VERIFYING SIGNATURE AND DATA MISSING, INCOMPLETE OR ILLEGIBLE','LLLB':'LLLB ADMISSION DATA OR ADMISSION STAMP ILLEGIBLE ON VISA','LLLC':'LLLC WRONG ISSUE OF CARD RETURNED WITH CARD ORDER','LLM':'LLM CARD ORDER APPEARS TO BE DUPLICATE','LM':'LM DUPLICATE CARD ORDER','LN':'LN FINGERPRINT DETERMINED TO BE BEST AVAILABLE','LO':'LO CARD NOT PRODUCED SINCE CONDITIONAL STATUS EXPIRES WITHIN 60 DAYS','LPA':'LPA CARD ORDER WITHDRAWN','LSP':'LSP STOP CARD PRODUCTION','M01':'M01 NO PHOTO AVAILABLE','M01F':'M01F FINGERPRINT NOT WAIVED','M01S':'M01S SIGNATURE NOT WAIVED','M02':'M02 IMPROPER PHOTO','M02S':'M02S IMPROPER SIGNATURE','M03':'M03 PHOTO MISMATCH','M03S':'M03S SIGNATURE MISMATCH','M04':'M04 DATA MISMATCH','M05':'M05 BAD SCAN','M06':'M06 BAD CARD PRINT','M07':'M07 BAD DIECUT','M08':'M08 BAD LAMINATION','M09':'M09 BAD STOCK','M10':'M10 BOOK NUMBER MISMATCH','M11':'M11 MRZ NOT READABLE','M201':'M201 SCAN SUCCESSFUL','M202':'M202 SENT TO PRINTER','M203':'M203 UNDER SUPERVISOR REVIEW','M207':'M207 GOOD CARD QUALITY','MA':'MA CARD COMPLETED','MA0':'MA0 EAD SIGNATURE CARD PRINTED','MA70':'MA70 BIOMETRICS RECEIVED FROM ASC','MA80':'MA80 CARD REQUEST SENT TO ICPS','MA90':'MA90 BAD/MISSING DATA IN CARD REQUEST(E.G., ADDRESS MISSING)','MA91':'MA91 BAD/MISSING DATA FILE DURING CARD PRODUCTION','MA92':'MA92 BAD/MISSING DATA IN STREAM','MA93':'MA93 DUPLICATE RECEIPT NUMBER IN SAME PRODREQ.DAT','MA94':'MA94 DUPLICATE APPLICATION ID RECEIVED WHILE CARD IN PRODUCTION','MA95':'MA95 UNKNOWN RETURN ADDRESS','MA97':'MA97 MISSING CARD MEDIA OR CARD FORMAT IN PRODREQ.DAT','MA98':'MA98 RESERVED FOR FUTURE ICPS USE','MA99':'MA99 RESERVED FOR FUTURE ICPS USE','MBA':'MBA REENTRY PERMIT PRODUCED','MBB':'MBB REFUGEE TRAVEL DOCUMENT PRODUCED','MBC':'MBC ADVANCE PAROLE DOCUMENT PRODUCED','MCA':'MCA NATURALIZATION CERTIFICATE PRODUCED','MCB':'MCB CITIZENSHIP CERTIFICATE PRODUCED','MCC':'MCC REPATRIATION CERTIFICATE PRODUCED','MCD':'MCD DECLARATION OF INTENT PRODUCED','MCE':'MCE SPECIAL CERTIFICATE OF NATURALIZATION PRODUCED','MDA':'MDA DOCUMENT PENDING DESTRUCTION','MDB':'MDB DOCUMENT DESTROYED, DID NOT MEET SPECIFICATIONS','MEA':'MEA DOCUMENT MAILED TO APPLICANT','MEBA':'MEBA DOCUMENT MAILED TO DOMESTIC OFFICE FOR DISTRIBUTION','MEBB':'MEBB DOCUMENT MAILED TO OVERSEAS OFFICE OR DOS FOR DISTRIBUTION','MEC':'MEC DOCUMENT PERSONALLY GIVEN TO APPLICANT','MFA':'MFA DOCUMENT RETURNED AS UNDELIVERABLE','MFB':'MFB DOCUMENT DESTROYED SINCE UNDELIVERABLE','MFC':'MFC DOCUMENT FILED SINCE UNDELIVERABLE','MGA':'MGA RE-ENTRY PERMIT VOIDED','MGB':'MGB REFUGEE TRAVEL DOCUMENT VOIDED','MI':'MI INTERIM 13(d) EAD CARD PRODUCED OFF-SYSTEM','MO':'MO EAD NOT PRODUCED SINCE ADJUSTMENT GRANTED','NA':'NA OSC ORDERED','NB':'NB OSC PRODUCED','NC':'NC OSC SERVED','ND':'ND OSC RETURNED AS UNDELIVERABLE','NE':'NE OSC CANCELLED','NF':'NF BOND POSTED','NG':'NG BOND CANCELLED','NHA':'NHA ENGLISH PROFICIENCY DEMONSTRATED FOR NATZ. PURPOSES','NHB':'NHB CIVICS PROFICIENCY DEMONSTRATED FOR NATZ. PURPOSES','NHC':'NHC ENGLISH AND CIVICS PROFICIENCY BOTH DEMONSTRATED FOR NATZ. PURP.','NI':'NI INTENTION TO TERMINATE STATUS NOTICE ORDERED','NJA':'NJA STATUS TERMINATION NOTICE ORDERED','NJB':'NJB STATUS TERMINATION CERTIFICATION NOTICE ORDERED','NK':'NK AUTOMATIC INVITATION TO FILE FOR NEXT STEP OF STAGED BENEFIT NO','OA':'OA APPEAL SUSTAINED','OB':'OB APPEAL DISMISSED','OC':'OC CASE REMANDED','OD':'OD EXTENSION FOR BRIEF GRANTED','OD0':'OD0 DECISION AFFIRMED ON APPEAL/CERT.','ODD0':'ODD0 DECISION REVERSED ON APPEAL/CERT.','OE':'OE EXTENSION FOR BRIEF DENIED','OF':'OF APPEAL TERMINATED','OG':'OG APPEAL WITHDRAWN','OH':'OH CERTIFIED DECISION AFFIRMED','OHA':'OHA CERTIFIED APPROVAL AFFIRMED','OHB':'OHB CERTIFIED DENIAL AFFIRMED','OI':'OI CERTIFIED DECISION REVERSED','OIA':'OIA CERTIFIED APPROVAL REVERSED/CASE DENIED','OIB':'OIB CERTIFIED DENIAL REVERSED/CASE APPROVED','PA':'PA CASE MARKED AS PREMIUM PROCESSING','PAA':'PAA PREMIUM PROCESSING CLOCK STARTED','PAAM':'PAAM PREMIUM PROCESSING CLOCK STARTED MANUALLY','PAB':'PAB PREMIUM PROCESSING CLOCK STOPPED','PABM':'PABM PREMIUM PROCESSING CLOCK STOPPED MANUALLY','PAC':'PAC PREMIUM PROCESSING CLOCK DATE CHANGED','PB':'PB PRE-CERTIFICATION MARKED','PC':'PC PRE-CERTIFICATION UNMARKED','QAA':'QAA FBI NAME CHECK RESULT - NO RECORD (NR)','QAB':'QAB FBI NAME CHECK RESULT - PENDING (IP)','QAC':'QAC FBI NAME CHECK RESULT - ERROR (E)','QAD':'QAD FBI NAME CHECK RESULT - DUPLICATE (D)','QAE':'QAE FBI NAME CHECK RESULT - POSITIVE RESPONSE (PR)','QAF':'QAF FBI NAME CHECK RESULT - RESUBMIT NAME CHECK REQUEST (RS)','RH':'RH APPLICANT IS CODE H','RO':'RO APPLICANT IS CODE O','TA':'TA PRE-ADJUDICATED - UNDER REVIEW','WK':'WK APPEAL FILED','WL':'WL I-698 APPEAL FILED'};
+
+// Build code→group index
+const CODE_GROUP={};
+GROUPS.forEach(g=>g.codes.forEach(c=>CODE_GROUP[c]=g));
+
+function escH(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function cleanDoc(code,doc){const s=doc.replace(new RegExp('^'+code.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*','i'),'').trim();return s||doc;}
+function hl(text,q){if(!q)return escH(text);return escH(text).replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>');}
+
+// ── Tooltip ──
+const TT=document.getElementById('tooltip');
+const ttDot=document.getElementById('tt-dot');
+const ttCode=document.getElementById('tt-code');
+const ttCat=document.getElementById('tt-cat');
+const ttRaw=document.getElementById('tt-rawdoc');
+const ttWarn=document.getElementById('tt-warn');
+let hideTimer=null;
+
+function showTT(row,code){
+  clearTimeout(hideTimer);
+  const g=CODE_GROUP[code];
+  const raw=RAW[code]||'';
+  const isErr=code===',A96';
+  ttDot.style.background=g?g.color:'#808898';
+  ttCode.textContent=code;
+  ttCat.textContent=g?g.label:'';
+  ttCat.style.color=g?g.color:'#808898';
+  ttRaw.textContent=raw;
+  if(isErr){ttWarn.style.display='';ttWarn.textContent='XSD anomaly: enum value starts with a comma. Likely intended as "MA96". See docstring.';}
+  else{ttWarn.style.display='none';}
+  posTT(row);
+  TT.classList.add('visible');
+}
+
+function posTT(row){
+  const r=row.getBoundingClientRect();
+  const tW=360,tH=TT.offsetHeight||130;
+  const vW=window.innerWidth,vH=window.innerHeight;
+  let left=r.left+164,top=r.bottom+4;
+  if(left+tW>vW-8)left=vW-tW-8;
+  if(left<8)left=8;
+  if(top+tH>vH-8)top=r.top-tH-4;
+  TT.style.left=left+'px';
+  TT.style.top=top+'px';
+}
+
+function hideTT(){hideTimer=setTimeout(()=>TT.classList.remove('visible'),80);}
+window.addEventListener('scroll',hideTT,{passive:true});
+
+// ── Render ──
+function render(q){
+  const main=document.getElementById('main');
+  q=(q||'').trim().toLowerCase();
+  let total=0,visible=0;
+  main.innerHTML='';
+  let any=false;
+
+  GROUPS.forEach(g=>{
+    const matched=g.codes.filter(c=>{
+      if(!q)return true;
+      return c.toLowerCase().includes(q)||(RAW[c]||'').toLowerCase().includes(q);
+    });
+    total+=g.codes.length;
+    visible+=matched.length;
+    if(!matched.length)return;
+    any=true;
+
+    const div=document.createElement('div');
+    div.className='group open';
+
+    const hdr=document.createElement('div');
+    hdr.className='group-header';
+    hdr.innerHTML=`<div class="group-dot" style="background:${g.color}"></div><span class="group-label" style="color:${g.color}">${escH(g.label)}</span><span class="group-count">${matched.length}</span><span class="chevron">&#9658;</span>`;
+    hdr.addEventListener('click',()=>div.classList.toggle('open'));
+
+    const body=document.createElement('div');
+    body.className='group-body';
+
+    matched.forEach(code=>{
+      const doc=cleanDoc(code,RAW[code]||'');
+      const isErr=code===',A96';
+      const row=document.createElement('div');
+      row.className='enum-row';
+      row.setAttribute('tabindex','0');
+      row.innerHTML=`<div class="enum-code">${hl(code,q)}${isErr?'<span class="error-badge">XSD ERR</span>':''}</div><div class="enum-doc">${hl(doc,q)}</div>`;
+      row.addEventListener('mouseenter',()=>showTT(row,code));
+      row.addEventListener('mouseleave',hideTT);
+      row.addEventListener('focus',()=>showTT(row,code));
+      row.addEventListener('blur',hideTT);
+      body.appendChild(row);
+    });
+
+    div.appendChild(hdr);
+    div.appendChild(body);
+    main.appendChild(div);
+  });
+
+  if(!any)main.innerHTML=`<div class="no-results">no codes match &ldquo;${escH(q)}&rdquo;</div>`;
+  const cd=document.getElementById('countDisplay');
+  cd.innerHTML=q?`<span>${visible}</span> / ${total} codes`:`<span>${total}</span> codes &middot; <span>${GROUPS.length}</span> categories`;
+}
+
+document.getElementById('q').addEventListener('input',e=>render(e.target.value));
+document.getElementById('expandAll').addEventListener('click',()=>document.querySelectorAll('.group').forEach(g=>g.classList.add('open')));
+document.getElementById('collapseAll').addEventListener('click',()=>document.querySelectorAll('.group').forEach(g=>g.classList.remove('open')));
+
+render('');
+</script>
+</body>
+</html>
